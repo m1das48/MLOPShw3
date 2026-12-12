@@ -1,0 +1,6 @@
+.deps/
+.env
+__pycache__/
+*.log
+*.local.yml
+.venv/

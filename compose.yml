@@ -1,0 +1,41 @@
+name: nimbus3
+x-common: &common
+  build: .
+  image: nimbus3:1
+  env_file: .env
+  volumes:
+    - ./src:/app/src:ro
+    - ./data:/app/data:ro
+    - ./results:/app/results
+  depends_on:
+    db: {condition: service_healthy}
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  domain:
+    <<: *common
+    command: python -m uvicorn --app-dir src domain:app --host 0.0.0.0 --port 8100 --no-access-log
+  api:
+    <<: *common
+    command: python -m uvicorn --app-dir src server:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports: ["127.0.0.1:8133:8000"]
+    environment:
+      CONFIG: ${CONFIG:-baseline}
+  model:
+    profiles: [gpu]
+    image: vllm/vllm-openai:v0.33.0
+    gpus: all
+    shm_size: 2gb
+    volumes: [weights:/root/.cache/huggingface]
+    command: ["--model=Qwen/Qwen2.5-1.5B-Instruct","--served-model-name=Qwen2.5-1.5B-Instruct","--max-model-len=4096","--gpu-memory-utilization=0.55"]
+volumes:
+  pg:
+  weights:
