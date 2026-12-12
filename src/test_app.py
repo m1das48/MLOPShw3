@@ -14,6 +14,10 @@ class Checks(unittest.TestCase):
     def ask(self, f="mock"):
         return chat(dict(self.h, fault=f), Q)
 
+    def test_memory_intent(self):
+        self.assertEqual(plan("Какой язык я предпочитаю?"), "memory")
+        self.assertEqual(plan("Какие сведения обо мне сохранены?"), "memory")
+
     def test_tools(self):
         for name, args in [
             ("missing", {}),

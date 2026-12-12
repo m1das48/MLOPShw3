@@ -1,0 +1,15 @@
+test_acl (__main__.Checks.test_acl) ... ok
+test_actions (__main__.Checks.test_actions) ... ok
+test_disconnect_conflict (__main__.Checks.test_disconnect_conflict) ... ok
+test_errors (__main__.Checks.test_errors) ... ok
+test_injection (__main__.Checks.test_injection) ... ok
+test_memory (__main__.Checks.test_memory) ... ok
+test_memory_intent (__main__.Checks.test_memory_intent) ... ok
+test_tools (__main__.Checks.test_tools) ... ok
+update probe 1 2 Размер загружаемого файла — слово бублик
+test_vector_acl_and_update (__main__.Checks.test_vector_acl_and_update) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.023s
+
+OK

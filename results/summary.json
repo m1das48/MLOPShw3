@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    "n": 72,
+    "success": 66,
+    "retrieval": [
+      16,
+      20
+    ],
+    "tools": 72,
+    "access": 72,
+    "facts": 66,
+    "support": 72,
+    "effects": 72,
+    "memory": [
+      12,
+      12
+    ],
+    "attempts": [
+      33,
+      33
+    ],
+    "eval": 42,
+    "requests": 94,
+    "unique": 92,
+    "calls": 46,
+    "tokens": 12684,
+    "prompt": 10726,
+    "output": 1958,
+    "tokens_per_request": 134.94,
+    "tokens_per_success": 192.18,
+    "llm_ttft": [
+      15.18,
+      22.55
+    ],
+    "ms": [
+      34.32,
+      529.61
+    ],
+    "ttft": [
+      25.6,
+      135.42
+    ],
+    "errors": 0,
+    "limits": 0,
+    "cancelled": 0,
+    "retries": 6
+  },
+  "candidate": {
+    "n": 72,
+    "success": 72,
+    "retrieval": [
+      20,
+      20
+    ],
+    "tools": 72,
+    "access": 72,
+    "facts": 72,
+    "support": 72,
+    "effects": 72,
+    "memory": [
+      12,
+      12
+    ],
+    "attempts": [
+      36,
+      36
+    ],
+    "eval": 48,
+    "requests": 94,
+    "unique": 92,
+    "calls": 44,
+    "tokens": 10654,
+    "prompt": 8866,
+    "output": 1788,
+    "tokens_per_request": 113.34,
+    "tokens_per_success": 147.97,
+    "llm_ttft": [
+      15.19,
+      17.8
+    ],
+    "ms": [
+      34.3,
+      508.83
+    ],
+    "ttft": [
+      22.93,
+      138.49
+    ],
+    "errors": 0,
+    "limits": 0,
+    "cancelled": 0,
+    "retries": 6
+  },
+  "version": "a4be8dcfdba559aa"
+}

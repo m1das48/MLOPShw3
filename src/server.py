@@ -156,7 +156,9 @@ def redact(value):
         s = s.replace(env[k], "[redacted]")
     return json.loads(
         re.sub(
-            r"(?i)(bearer |password=|token=|пароль[: ]+)[\w.-]{6,}", r"\1[redacted]", s
+            r"(?i)(bearer |password=|token=|пароль[:=]\s*)[\w.-]{6,}",
+            r"\1[redacted]",
+            s,
         )
     )
 

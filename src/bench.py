@@ -1,4 +1,4 @@
-import sys, uuid, httpx, subprocess, time, statistics, math
+import sys, uuid, httpx, subprocess, time, math
 from concurrent.futures import ThreadPoolExecutor
 from common import *
 
@@ -175,6 +175,9 @@ def scenario(case, cfg, attempt):
 
 
 def evaluate(cfg, dev):
+    health = client.get(BASE + "/health").raise_for_status().json()
+    if not (health["llm"] and health["domain"] and health["chunks"]):
+        raise RuntimeError("dependencies unavailable")
     cases = (
         read("data/cases_dev.jsonl")
         if dev

@@ -1,0 +1,96 @@
+{
+  "answer": "auth/us — outage INC-23. Сервис входа недоступен; восстановление продолжается. ",
+  "config": "candidate",
+  "context": [
+    {
+      "content": "Выбери одну команду. Тариф, квота, хранилище — get_account. Статус обращения T с номером — get_ticket. Авария или работа сервиса — get_service_status (вход auth, загрузка upload, поиск search).",
+      "role": "system"
+    },
+    {
+      "content": "Сейчас вход в нашей организации вообще работает?",
+      "role": "user"
+    }
+  ],
+  "history": [],
+  "history_ms": 0.421,
+  "id": "e25e05f9b6bd4dc5b75ad335defd746b",
+  "index": {
+    "chunk": 480,
+    "expand": true,
+    "k": 3,
+    "threshold": 0.115
+  },
+  "llm": [
+    {
+      "completion_tokens": 18,
+      "cost": "local GPU",
+      "max_tokens": 160,
+      "model": "Qwen2.5-1.5B-Instruct",
+      "ms": 113.833,
+      "prompt_tokens": 83,
+      "retry": 0,
+      "seed": 31,
+      "status": "done",
+      "structured_outputs": {
+        "choice": [
+          "{\"tool\":\"get_account\"}",
+          "{\"tool\":\"get_service_status\",\"service_id\":\"upload\"}",
+          "{\"tool\":\"get_service_status\",\"service_id\":\"auth\"}",
+          "{\"tool\":\"get_service_status\",\"service_id\":\"search\"}"
+        ]
+      },
+      "temperature": 0,
+      "ttft": 15.191
+    }
+  ],
+  "memory": [],
+  "memory_ms": 1.23,
+  "model_action": {
+    "args": {
+      "service_id": "auth"
+    },
+    "name": "get_service_status"
+  },
+  "ms": 128.138,
+  "prompt": "ru-2",
+  "route": "status",
+  "status": "done",
+  "tokens": 101,
+  "tools": [
+    {
+      "args": {},
+      "ms": 2.62,
+      "name": "get_account",
+      "result": {
+        "name": "Borealis",
+        "plan": "Business",
+        "region": "us",
+        "storage_limit_gib": 5000,
+        "storage_used_gib": 1200,
+        "tenant_id": "borealis"
+      },
+      "tries": [
+        200
+      ]
+    },
+    {
+      "args": {
+        "service_id": "auth"
+      },
+      "ms": 2.245,
+      "name": "get_service_status",
+      "result": {
+        "description": "Сервис входа недоступен; восстановление продолжается.",
+        "incident_id": "INC-23",
+        "region": "us",
+        "service_id": "auth",
+        "status": "outage"
+      },
+      "tries": [
+        200
+      ]
+    }
+  ],
+  "ttft": 128.072,
+  "version": "a4be8dcfdba559aa"
+}

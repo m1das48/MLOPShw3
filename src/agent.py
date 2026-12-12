@@ -34,7 +34,7 @@ def plan(q):
     if re.search(r"\bt\d+\b", s):
         return "ticket"
     if re.search(
-        r"запомн|сохран[иё].*(обо мне|заметк)|просил|вспомни|предпочт|мо[йяю] .*заметк|какой (у меня|мой) (город|язык|стиль)",
+        r"запомн|сохран[иё].*(обо мне|заметк)|просил|вспомни|предпоч[ит]|личн.{0,8}заметк|обо мне|мо[йяю] .*заметк|какой (у меня|мой) (город|язык|стиль)",
         s,
     ):
         return "memory"
@@ -60,7 +60,9 @@ async def generate(client, messages, t, fault, choices=None):
     body = {k: C[k] for k in ("model", "temperature", "seed", "max_tokens")}
     if choices:
         body["structured_outputs"] = {"choice": choices}
-    for retry in range(C["max_attempts"]):
+    if len(t["llm"]) >= C["max_attempts"]:
+        raise Limit("model")
+    for retry in range(C["max_attempts"] - len(t["llm"])):
         start = clock()
         call = dict(
             body,
@@ -162,6 +164,12 @@ async def run(c, u, ns, m, t, client, token, fault):
     t["memory_ms"] = elapsed(start)
     t["memory"] = [{k: v for k, v in r.items() if k != "val"} for r in memories]
     t["history"] = history
+    t["index"] = dict(
+        k=C["k"],
+        expand=C[t["config"]]["expand"],
+        threshold=C["threshold"],
+        chunk=C["chunk"],
+    )
 
     async def tool(name, **args):
         if len(t["tools"]) >= C["max_tools"] or any(
@@ -310,7 +318,7 @@ async def run(c, u, ns, m, t, client, token, fault):
         cmd = ""
         async for chunk in generate(client, t["context"], t, fault, commands):
             cmd += chunk
-        if not fault:
+        if fault not in ("mock", "slow", "http", "429", "503"):
             action = json.loads(cmd)
             name = action.pop("tool")
             validate(name, action)
@@ -416,6 +424,10 @@ async def run(c, u, ns, m, t, client, token, fault):
         ):
             yield "В доступных документах нет сведений для ответа. Уточните вопрос."
             return
+        acronyms = set(re.findall(r"\b[A-Z]{3,}\b", query))
+        matching = [h for h in good if any(w in h["body"] for w in acronyms)]
+        if matching:
+            good = matching
         for h in good:
             if h["score"] < good[0]["score"] * 0.74 and not re.search(
                 "публичн|ссылк", q.lower()
@@ -515,7 +527,7 @@ async def run(c, u, ns, m, t, client, token, fault):
                     yield "\n" + quote + " " + other
                     sources.append(other)
                     break
-    elif choices and not fault:
+    elif choices and fault not in ("mock", "slow", "http", "429", "503"):
         raise ValueError("unrecognized extraction")
     if evidence and (
         route == "combined" or any(e not in selected_text for e in evidence)
